@@ -99,7 +99,7 @@ const $=id=>document.getElementById(id);
 const money=n=>'₹'+Math.round(Number(n)||0).toLocaleString('en-IN');
 const num=id=>Math.max(0,Number($(id).value)||0);
 // Paste your deployed Google Apps Script Web App URL here.
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx1lUb6iR6-mdnf6WIycWTlHc_DoAtqmt5hf-xhEWL6OAwXYldfIrbrmXYvfc9biQDO/exec';
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwm0JNAjSMsLilnGw1xYZ6zJ2yNsE69dSqHKDg0Pl4/dev';
 const storeKey='brainly_quotation_records_v1';
 function selectedServices(){return [...document.querySelectorAll('[data-service]')].filter(s=>Number(s.value)>0).map(s=>({name:s.dataset.service,price:Number(s.value),kind:'Monthly'}))}
 function calc(){
