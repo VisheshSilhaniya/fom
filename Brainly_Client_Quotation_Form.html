@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brainly | Client Quotation Builder</title>
+<style>
+:root{--ink:#172033;--muted:#687386;--line:#e4e8ef;--brand:#5b5ce2;--brand2:#8585ff;--bg:#f5f6fb;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+header{background:#171b35;color:#fff;padding:24px max(20px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font-size:28px;font-weight:800;letter-spacing:.4px}.logo span{color:#a5a6ff}header small{color:#c8cbe0}
+main{max-width:1120px;margin:28px auto;padding:0 18px}.intro{margin-bottom:20px}.intro h1{margin:0 0 5px;font-size:27px}.intro p{margin:0;color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.45fr .85fr;gap:20px;align-items:start}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:0 5px 22px #20294a08;margin-bottom:18px}
+h2{font-size:18px;margin:0 0 16px}.section-note{font-size:13px;color:var(--muted);margin:-9px 0 15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #d9deea;border-radius:8px;padding:11px;font:inherit;background:#fff;color:var(--ink)}.field input:focus,.field select:focus{outline:2px solid #c6c7ff;border-color:var(--brand)}
+.service{display:grid;grid-template-columns:1fr 155px;gap:14px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}.service:first-of-type{border-top:0}.service strong{display:block}.service small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.service select{width:100%;padding:10px;border:1px solid #d9deea;border-radius:8px;background:#fff;font:inherit}
+.checkline{display:flex;align-items:center;gap:8px;margin-top:8px;color:var(--muted);font-size:13px}.checkline input{accent-color:var(--brand)}
+.summary{position:sticky;top:16px}.totalrow{display:flex;justify-content:space-between;gap:15px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.totalrow strong{white-space:nowrap}.totalrow.grand{font-size:17px;font-weight:800;border:0;padding-top:15px}.grand strong{color:var(--brand)}.subhead{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin:17px 0 4px;font-weight:700}
+.btn{border:0;border-radius:9px;padding:12px 15px;font-weight:700;cursor:pointer;font-size:14px}.primary{background:var(--brand);color:white}.secondary{background:#eef0ff;color:#3e40b8}.danger{background:#fff0f0;color:#b52d38}.btnrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.full{width:100%}.hint{font-size:12px;color:var(--muted);margin-top:12px}.saved-list{margin-top:12px}.saved-item{border:1px solid var(--line);padding:10px;border-radius:9px;margin-top:8px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px}.saved-item button{border:0;background:#eef0ff;color:#3e40b8;padding:6px 9px;border-radius:6px;cursor:pointer}
+.notice{background:#fff8e8;border:1px solid #f1dfb4;color:#755515;padding:12px 14px;border-radius:10px;font-size:13px;margin-bottom:18px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px 20px 35px}
+#quotePrint{display:none}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.summary{position:static}.grid{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}
+@media print{body{background:#fff}header,.intro,.form-column,.summary .actions,.saved-card,footer,.notice{display:none!important}main{margin:0;max-width:none;padding:0}.layout{display:block}.summary{display:none}#quotePrint{display:block!important;padding:25px}.print-head{display:flex;justify-content:space-between;border-bottom:2px solid #222;padding-bottom:15px}.print-head h1{margin:0}.print-table{width:100%;border-collapse:collapse;margin-top:20px}.print-table th,.print-table td{border-bottom:1px solid #ccc;padding:10px;text-align:left}.print-table th:last-child,.print-table td:last-child{text-align:right}.print-total{margin:22px 0 0 auto;width:320px}.print-total div{display:flex;justify-content:space-between;padding:7px 0}.print-total .big{font-size:18px;font-weight:bold;border-top:2px solid #222}.print-foot{margin-top:35px;font-size:12px;color:#555}}
+</style>
+</head>
+<body>
+<header><div class="logo">brain<span>ly.</span></div><small>Digital Marketing • Website Development • Creative Services</small></header>
+<main>
+<div class="intro"><h1>Client Quotation Builder</h1><p>Select services and packages to prepare a clear customer quotation.</p></div>
+<div class="notice"><b>Client submission:</b> Choose the services you need and click <b>Submit Choices to Brainly</b>. Your selections will be sent to Brainly's private Google Sheet after the form is connected by the administrator.</div>
+<div class="layout">
+<div class="form-column">
+<section class="card">
+<h2>1. Customer Details</h2>
+<div class="grid">
+<div class="field"><label for="client">Customer / Contact Person *</label><input id="client" placeholder="Customer name"></div>
+<div class="field"><label for="business">School / Business Name</label><input id="business" placeholder="Business name"></div>
+<div class="field"><label for="phone">Mobile Number</label><input id="phone" type="tel" placeholder="Mobile number"></div>
+<div class="field"><label for="email">Email Address</label><input id="email" type="email" placeholder="Email address"></div>
+</div>
+</section>
+<section class="card">
+<h2>2. One-Time Services</h2><p class="section-note">These charges are paid once, not every month.</p>
+<div class="service"><div><strong>Website Development</strong><small>Basic: up to 5 pages • Medium: up to 8 pages • Advanced: custom features / larger website</small><label class="checkline"><input type="checkbox" id="websiteOn"> Include website development</label></div><select id="websiteTier" aria-label="Website package"><option value="0">Choose package</option><option value="14999">Basic — ₹14,999</option><option value="24999">Medium — ₹24,999</option><option value="39999">Advanced — ₹39,999</option></select></div>
+<div class="field" style="margin-top:12px"><label for="oneExtra">Other one-time charges (optional, ₹)</label><input type="number" min="0" id="oneExtra" value="0"></div>
+</section>
+<section class="card">
+<h2>3. Monthly Services</h2><p class="section-note">Select a package for each service. Leave at “Not included” if not required.</p>
+<div id="monthlyServices">
+<div class="service"><div><strong>Reels Editing & Publishing</strong><small>Edited reels, captions and posting on Instagram + Facebook. Raw footage supplied by client.</small></div><select data-service="Reels Editing" data-kind="monthly"><option value="0">Not included</option><option value="5999">Basic — 8 reels / ₹5,999</option><option value="8499">Medium — 12 reels / ₹8,499</option><option value="10999">Advanced — 15 reels / ₹10,999</option></select></div>
+<div class="service"><div><strong>Festival / Social Media Creatives</strong><small>Designed static posts for festivals, events and announcements.</small></div><select data-service="Creatives" data-kind="monthly"><option value="0">Not included</option><option value="1000">Basic — 4 creatives / ₹1,000</option><option value="1800">Medium — 6 creatives / ₹1,800</option><option value="2500">Advanced — 8 creatives / ₹2,500</option></select></div>
+<div class="service"><div><strong>Social Media Management</strong><small>Account management, scheduling, captions and routine page activity.</small></div><select data-service="Social Media Management" data-kind="monthly"><option value="0">Not included</option><option value="2000">Basic — ₹2,000</option><option value="3000">Medium — ₹3,000</option><option value="4500">Advanced — ₹4,500</option></select></div>
+<div class="service"><div><strong>Meta Ads Management</strong><small>Campaign setup, audience targeting, monitoring and optimisation. Ad spend extra.</small></div><select data-service="Meta Ads Management" data-kind="monthly"><option value="0">Not included</option><option value="3000">Basic — ₹3,000</option><option value="4000">Medium — ₹4,000</option><option value="5500">Advanced — ₹5,500</option></select></div>
+<div class="service"><div><strong>Google Ads Management</strong><small>Search campaign setup, keyword targeting, monitoring and optimisation. Ad spend extra.</small></div><select data-service="Google Ads Management" data-kind="monthly"><option value="0">Not included</option><option value="3000">Basic — ₹3,000</option><option value="4000">Medium — ₹4,000</option><option value="5500">Advanced — ₹5,500</option></select></div>
+<div class="service"><div><strong>Content Planning & Reporting</strong><small>Monthly content calendar, performance summary and recommendations.</small></div><select data-service="Content Planning & Reporting" data-kind="monthly"><option value="0">Not included</option><option value="500">Basic — ₹500</option><option value="1000">Medium — ₹1,000</option><option value="1500">Advanced — ₹1,500</option></select></div>
+</div>
+<div class="field" style="margin-top:14px"><label for="monthlyExtra">Other monthly charges (optional, ₹)</label><input type="number" min="0" id="monthlyExtra" value="0"></div>
+</section>
+<section class="card">
+<h2>4. Advertising Budget & Other Costs</h2><p class="section-note">Ad budget is paid to Meta / Google, not to Brainly as a service fee.</p>
+<div class="grid">
+<div class="field"><label for="metaSpend">Meta Ads budget per month (₹)</label><input type="number" min="0" id="metaSpend" value="0"></div>
+<div class="field"><label for="googleSpend">Google Ads budget per month (₹)</label><input type="number" min="0" id="googleSpend" value="0"></div>
+<div class="field"><label for="domain">Domain & hosting (one-time / annual, ₹)</label><input type="number" min="0" id="domain" value="0"></div>
+<div class="field"><label for="discount">Discount on Brainly services (₹)</label><input type="number" min="0" id="discount" value="0"></div>
+</div>
+<div class="field" style="margin-top:13px"><label for="notes">Notes / Special requirements</label><input id="notes" placeholder="Any additional terms or requirements"></div>
+</section>
+</div>
+<aside>
+<section class="card summary">
+<h2>Quotation Summary</h2>
+<div class="subhead">One-time</div>
+<div class="totalrow"><span>Website & other one-time</span><strong id="oneTimeView">₹0</strong></div>
+<div class="totalrow"><span>Domain / hosting</span><strong id="domainView">₹0</strong></div>
+<div class="totalrow"><span>One-time discount allocation</span><strong id="discountView">₹0</strong></div>
+<div class="totalrow grand"><span>One-time total</span><strong id="oneTotal">₹0</strong></div>
+<div class="subhead">Monthly recurring</div>
+<div class="totalrow"><span>Brainly monthly services</span><strong id="monthlyView">₹0</strong></div>
+<div class="totalrow"><span>Meta + Google ad budget</span><strong id="adView">₹0</strong></div>
+<div class="totalrow grand"><span>Monthly total</span><strong id="monthTotal">₹0</strong></div>
+<div class="subhead">Payment overview</div>
+<div class="totalrow grand"><span>First month payable</span><strong id="firstTotal">₹0</strong></div>
+<div class="actions">
+<div class="btnrow"><button class="btn primary full" id="submitBtn">Submit Choices to Brainly</button></div>
+<div class="btnrow"><button class="btn secondary" id="printBtn">Print / Save PDF</button><button class="btn secondary" id="clearBtn">Clear Form</button></div>
+</div>
+<p class="hint">First month payable = one-time total + monthly total. Taxes, if applicable, are not included unless separately mentioned.</p>
+</section>
+
+</aside>
+</div>
+<div id="quotePrint"></div>
+</main>
+<footer>Brainly • Client Quotation Builder • Prices are editable estimates and may be revised before sending.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>'₹'+Math.round(Number(n)||0).toLocaleString('en-IN');
+const num=id=>Math.max(0,Number($(id).value)||0);
+// Paste your deployed Google Apps Script Web App URL here.
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx1lUb6iR6-mdnf6WIycWTlHc_DoAtqmt5hf-xhEWL6OAwXYldfIrbrmXYvfc9biQDO/exec';
+const storeKey='brainly_quotation_records_v1';
+function selectedServices(){return [...document.querySelectorAll('[data-service]')].filter(s=>Number(s.value)>0).map(s=>({name:s.dataset.service,price:Number(s.value),kind:'Monthly'}))}
+function calc(){
+ const website=$('websiteOn').checked?num('websiteTier'):0;
+ const oneExtra=num('oneExtra'),domain=num('domain'),monthlyExtra=num('monthlyExtra');
+ const monthlyServices=selectedServices(),monthlyBase=monthlyServices.reduce((a,x)=>a+x.price,0)+monthlyExtra;
+ const ad=num('metaSpend')+num('googleSpend'),discount=num('discount');
+ const oneBefore=website+oneExtra+domain;
+ const oneTotal=Math.max(0,oneBefore-discount);
+ const monthTotal=monthlyBase+ad,first=oneTotal+monthTotal;
+ $('oneTimeView').textContent=money(website+oneExtra);$('domainView').textContent=money(domain);
+ $('discountView').textContent='−'+money(discount);$('oneTotal').textContent=money(oneTotal);
+ $('monthlyView').textContent=money(monthlyBase);$('adView').textContent=money(ad);
+ $('monthTotal').textContent=money(monthTotal);$('firstTotal').textContent=money(first);
+ return {website,oneExtra,domain,discount,oneBefore,oneTotal,monthlyServices,monthlyExtra,monthlyBase,metaSpend:num('metaSpend'),googleSpend:num('googleSpend'),ad,monthTotal,first};
+}
+function getData(){
+ const c=calc();return {id:Date.now(),date:new Date().toLocaleString('en-IN'),client:$('client').value.trim(),business:$('business').value.trim(),phone:$('phone').value.trim(),email:$('email').value.trim(),notes:$('notes').value.trim(),...c};
+}
+function readRecords(){try{return JSON.parse(localStorage.getItem(storeKey)||'[]')}catch(e){return []}}
+function writeRecords(rows){localStorage.setItem(storeKey,JSON.stringify(rows))}
+function renderSaved(){
+ const rows=readRecords(),box=$('savedList');box.innerHTML='';
+ if(!rows.length){box.innerHTML='<p class="hint">No quotations saved yet.</p>';return}
+ rows.slice().reverse().forEach(r=>{const d=document.createElement('div');d.className='saved-item';const info=document.createElement('span');info.textContent=(r.client||'Unnamed client')+' • '+money(r.first);const b=document.createElement('button');b.textContent='Load';b.onclick=()=>loadRecord(r.id);d.append(info,b);box.append(d)});
+}
+function loadRecord(id){
+ const r=readRecords().find(x=>x.id===id);if(!r)return;
+ $('client').value=r.client||'';$('business').value=r.business||'';$('phone').value=r.phone||'';$('email').value=r.email||'';$('notes').value=r.notes||'';
+ $('websiteOn').checked=!!r.website;$('websiteTier').value=String(r.website||0);$('oneExtra').value=r.oneExtra||0;$('domain').value=r.domain||0;$('discount').value=r.discount||0;
+ $('monthlyExtra').value=r.monthlyExtra||0;$('metaSpend').value=r.metaSpend||0;$('googleSpend').value=r.googleSpend||0;
+ document.querySelectorAll('[data-service]').forEach(s=>{const found=(r.monthlyServices||[]).find(x=>x.name===s.dataset.service);s.value=String(found?found.price:0)});
+ calc();window.scrollTo({top:0,behavior:'smooth'});
+}
+function printQuote(){
+ const r=getData();if(!r.client){alert('Please enter the customer / contact person name first.');return}
+ const services=r.monthlyServices.map(x=>`<tr><td>${escapeHtml(x.name)}</td><td>Monthly</td><td>${money(x.price)}</td></tr>`).join('');
+ const oneRows=(r.website?`<tr><td>Website Development</td><td>One-time</td><td>${money(r.website)}</td></tr>`:'')+(r.oneExtra?`<tr><td>Other one-time charges</td><td>One-time</td><td>${money(r.oneExtra)}</td></tr>`:'')+(r.domain?`<tr><td>Domain & hosting</td><td>One-time / annual</td><td>${money(r.domain)}</td></tr>`:'');
+ const adRows=(r.metaSpend?`<tr><td>Meta Ads budget</td><td>Monthly ad spend</td><td>${money(r.metaSpend)}</td></tr>`:'')+(r.googleSpend?`<tr><td>Google Ads budget</td><td>Monthly ad spend</td><td>${money(r.googleSpend)}</td></tr>`:'');
+ $('quotePrint').innerHTML=`<div class="print-head"><div><h1>brainly.</h1><div>Digital Marketing & Website Services</div></div><div style="text-align:right"><b>QUOTATION</b><br>${new Date().toLocaleDateString('en-IN')}<br>Quote ID: ${r.id}</div></div>
+ <p><b>Prepared for:</b> ${escapeHtml(r.client)} ${r.business?' • '+escapeHtml(r.business):''}<br>${r.phone?'Mobile: '+escapeHtml(r.phone)+'<br>':''}${r.email?'Email: '+escapeHtml(r.email):''}</p>
+ <table class="print-table"><thead><tr><th>Service</th><th>Billing</th><th>Amount</th></tr></thead><tbody>${oneRows}${services}${r.monthlyExtra?`<tr><td>Other monthly charges</td><td>Monthly</td><td>${money(r.monthlyExtra)}</td></tr>`:''}${adRows}</tbody></table>
+ <div class="print-total"><div><span>One-time total (after discount)</span><b>${money(r.oneTotal)}</b></div><div><span>Monthly Brainly services</span><b>${money(r.monthlyBase)}</b></div><div><span>Monthly advertising budget</span><b>${money(r.ad)}</b></div><div class="big"><span>Monthly total</span><b>${money(r.monthTotal)}</b></div><div class="big"><span>First month payable</span><b>${money(r.first)}</b></div></div>
+ ${r.discount?`<p>Discount applied: ${money(r.discount)}</p>`:''}${r.notes?`<p><b>Notes:</b> ${escapeHtml(r.notes)}</p>`:''}
+ <div class="print-foot"><b>Important terms</b><br>• Advertising budget is separate from Brainly's management fee and is paid to the advertising platforms.<br>• Client will provide raw video footage, access and required business information.<br>• Domain/hosting charges are shown separately where applicable.<br>• Taxes, if applicable, are extra unless stated otherwise. Results such as leads or admissions are not guaranteed.<br><br>Customer approval: ____________________ &nbsp;&nbsp;&nbsp; Brainly: ____________________</div>`;
+ window.print();
+}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function csvExport(){
+ const rows=readRecords();if(!rows.length){alert('No saved quotations to export.');return}
+ const headers=['Date','Customer','Business','Phone','Email','One-time total','Monthly services','Monthly ad budget','Monthly total','First month payable','Notes'];
+ const data=rows.map(r=>[r.date,r.client,r.business,r.phone,r.email,r.oneTotal,r.monthlyBase,r.ad,r.monthTotal,r.first,r.notes]);
+ const csv=[headers,...data].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='brainly-quotations.csv';a.click();URL.revokeObjectURL(url);
+}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));
+$('submitBtn').onclick=async()=>{
+ const r=getData();
+ if(!r.client){alert('Please enter your name first.');$('client').focus();return}
+ if(!r.phone && !r.email){alert('Please enter at least one contact detail: mobile number or email.');$('phone').focus();return}
+ if(GOOGLE_SCRIPT_URL.includes('PASTE_YOUR_')){
+   alert('This form is not connected yet. Brainly administrator must add the Google Apps Script Web App URL in the HTML file.');
+   return;
+ }
+ const btn=$('submitBtn'),old=btn.textContent;btn.disabled=true;btn.textContent='Submitting...';
+ const payload={...r,submittedAt:new Date().toISOString(),source:'Brainly client quotation form'};
+ try{
+   await fetch(GOOGLE_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+   alert('Thank you! Your selected services have been submitted to Brainly. The team will contact you shortly.');
+ }catch(err){
+   alert('Submission could not be sent. Please check your internet connection and try again, or contact Brainly.');
+ }finally{btn.disabled=false;btn.textContent=old}
+};
+$('printBtn').onclick=printQuote;
+$('csvBtn').onclick=csvExport;
+$('deleteAllBtn').onclick=()=>{if(confirm('Delete all saved quotations from this browser? This cannot be undone.')){writeRecords([]);renderSaved()}};
+$('clearBtn').onclick=()=>{if(confirm('Clear all form fields? Saved quotations will not be deleted.')){document.querySelectorAll('input').forEach(i=>{if(i.type==='checkbox')i.checked=false;else if(i.type==='number')i.value=0;else i.value=''});document.querySelectorAll('select').forEach(s=>s.value='0');calc()}};
+$('websiteOn').addEventListener('change',calc);
+calc();
+</script>
+</body>
+</html>
