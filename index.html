@@ -165,17 +165,33 @@ $('submitBtn').onclick=async()=>{
    return;
  }
  const btn=$('submitBtn'),old=btn.textContent;btn.disabled=true;btn.textContent='Submitting...';
- let payload={...r,submittedAt:new Date().toISOString(),source:'Brainly client quotation form'};
+ // Build the payload explicitly so every typed text field is included.
+ const payload={
+   id:r.id,
+   client:String($('client').value || '').trim(),
+   business:String($('business').value || '').trim(),
+   phone:String($('phone').value || '').trim(),
+   email:String($('email').value || '').trim(),
+   notes:String($('notes').value || '').trim(),
+   website:r.website, oneExtra:r.oneExtra, domain:r.domain,
+   discount:r.discount, oneTotal:r.oneTotal,
+   monthlyServices:r.monthlyServices, monthlyExtra:r.monthlyExtra,
+   metaSpend:r.metaSpend, googleSpend:r.googleSpend,
+   monthlyBase:r.monthlyBase, ad:r.ad, monthTotal:r.monthTotal, first:r.first,
+   submittedAt:new Date().toISOString(),
+   source:'Brainly client quotation form'
+ };
+ console.log('Brainly submission payload:', payload);
  try{
    await fetch(GOOGLE_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
-   alert('Thank you! Your selected services have been submitted to Brainly. The team will contact you shortly.');
+   alert('Submission request sent. Please verify that the new row appears in the Brainly Google Sheet.');
  }catch(err){
    alert('Submission could not be sent. Please check your internet connection and try again, or contact Brainly.');
  }finally{btn.disabled=false;btn.textContent=old}
 };
 $('printBtn').onclick=printQuote;
-$('csvBtn').onclick=csvExport;
-$('deleteAllBtn').onclick=()=>{if(confirm('Delete all saved quotations from this browser? This cannot be undone.')){writeRecords([]);renderSaved()}};
+if ($('csvBtn')) $('csvBtn').onclick=csvExport;
+if ($('deleteAllBtn')) $('deleteAllBtn').onclick=()=>{if(confirm('Delete all saved quotations from this browser? This cannot be undone.')){writeRecords([]);renderSaved()}};
 $('clearBtn').onclick=()=>{if(confirm('Clear all form fields? Saved quotations will not be deleted.')){document.querySelectorAll('input').forEach(i=>{if(i.type==='checkbox')i.checked=false;else if(i.type==='number')i.value=0;else i.value=''});document.querySelectorAll('select').forEach(s=>s.value='0');calc()}};
 $('websiteOn').addEventListener('change',calc);
 calc();
