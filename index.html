@@ -184,7 +184,7 @@ $('submitBtn').onclick=async()=>{
  console.log('Brainly submission payload:', payload);
  try{
    await fetch(GOOGLE_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
-   alert('Submission request sent. Please verify that the new row appears in the Brainly Google Sheet.');
+   alert('Submission request sent. Thank you.');
  }catch(err){
    alert('Submission could not be sent. Please check your internet connection and try again, or contact Brainly.');
  }finally{btn.disabled=false;btn.textContent=old}
